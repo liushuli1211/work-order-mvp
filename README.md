@@ -1,8 +1,66 @@
 # 在途工单全流程跟踪与智能督办平台
 
-> 黑客松演示版 · 仅含合成工单与空白导入模板。演示包使用独立的本地账号，仓库不含企业密钥、运行数据库和真实钉钉投递记录。
+把公众和大宗工单导入后，管理员可以用对话筛选工单、核对责任人、合并催办，再跟踪谁已确认、哪些工单有了新进展。
 
-[公众工单演示表](tests/fixtures/order-demo/) · [大宗工单演示表](tests/fixtures/order-demo/) · [接口说明](packages/contracts/openapi.yaml)
+### [⬇ 下载 Windows 64 位体验包（33.9 MiB）](https://github.com/liushuli1211/work-order-mvp/releases/download/v0.2.12/WorkOrder-MVP-Windows-x64.zip)　·　[下载演示表格](https://github.com/liushuli1211/work-order-mvp/releases/download/v0.2.12/WorkOrder-Demo-Excel.zip)
+
+请分别解压两个文件。打开 **在途工单平台** 文件夹，双击 **启动工单平台**，在打开的浏览器中点击 **登录**。账号和密码已预填。快捷方式不可用时可直接运行 `app/WorkOrders.exe`。体验结束后点击启动窗口里的「关闭服务」。
+
+Windows 10 / 11 x64 · 免装 Node.js · 首次启动为空库 · [发布页和文件校验信息](https://github.com/liushuli1211/work-order-mvp/releases/tag/v0.2.12)
+
+> 体验版使用本地分析和模拟催办，无需 API Key，不发送钉钉消息。请仅使用虚拟数据。源码版可单独配置云端分析。GitHub 的 **Code → Download ZIP** 提供开发源码。
+
+## 试一遍从筛单到回执
+
+| 步骤 | 操作 | 可以看到什么 |
+| --- | --- | --- |
+| 1. 导入员工和工单 | 在「系统设置 → 员工 ID 映射」批量导入 **00**，在「公众工单」导入 **01** | 12 张公众工单，分属 3 名责任人 |
+| 2. 交给助手核对 | 依次问「演示区有多少工单」「帮我催办这批工单」，核对后输入「确认催办」 | 每人 4 张，合并为 3 条模拟消息 |
+| 3. 确认收到 | 在「催办中心」打开其中一条通知，点击「收到」 | 仅这一条停止模拟提醒，其他两条继续等待确认 |
+| 4. 查看进展 | 在公众工单分别导入 **02** 和 **03**，查看「责任人分析 → 催办时效」 | 比较回执用时与催办后首次观察到更新的用时 |
+| 5. 切换工单类型 | 在大宗工单导入 **04**，在公众工单导入可选的 **05** | 9 张大宗订单和 180 张公众工单，可按区县和责任人查看 |
+
+## 界面实拍
+
+以下截图来自解压后的 Windows 体验包，全部使用合成数据。图中的耗时取决于演示操作间隔。
+
+### 工单总览
+
+![公众与大宗工单总览、状态分布、近期趋势和区县分布](docs/preview/overview.png)
+
+### 对话中核对催办范围和接收人
+
+![助手沿用演示区查询范围，将 12 张订单按责任人分成 3 组](docs/preview/assistant.png)
+
+### 催办回执与处理时效
+
+![责任人分析分别统计确认消息和工单更新](docs/preview/timing.png)
+
+<details>
+<summary>查看图片通知和模拟「已收到」回执</summary>
+
+![合并通知的工单长图和已确认状态](docs/preview/receipt.png)
+
+</details>
+
+## 从源码运行
+
+使用 Node.js 24.14.0 和 npm 11，在仓库根目录依次执行以下命令。初始化时请记下终端显示的随机密码。
+
+```sh
+npm ci
+npm run build
+npm run db:migrate
+npm run admin:init
+npm start
+```
+
+访问 [本机系统](http://127.0.0.1:3210/)，以 `ADMIN` 登录。初始账号只需创建一次。运行 `npm test` 可验证后端功能。
+
+[API 契约](packages/contracts/openapi.yaml) · [工单导入样表](tests/fixtures/order-demo/) · [数据库迁移](db/migrations/)
+
+<details>
+<summary>展开完整功能说明、开发配置与测试方法</summary>
 
 项目使用 Node.js 24.14.0、npm 11、Vue 3、Ant Design Vue 4.2.6、Fastify 5、SQLite，仅供本机演示。系统只有 ADMIN 登录角色。员工是工单责任人，区县用于统计与筛选。首页、工单管理、区域分析、责任人分析、催办中心和系统设置已开放。公众工单、大宗工单和员工 ID 映射分别提供 Excel 导入与导出。
 
@@ -122,7 +180,7 @@
 ## Windows 64 位免安装体验版
 
 - 在 Windows 10 或 11 上完整解压体验包，双击「启动工单平台」，也可运行 app 下的 WorkOrders.exe。启动窗口打开默认浏览器，保持该窗口运行即可。再次双击可重新打开网页，关闭启动窗口会停止对应的本机服务。
-- 体验版账号为 demo-admin，公开体验密码为 local-demo，角色仍为 ADMIN。仅用于受控体验，请勿录入真实信息。普通工作区保留原账号和口令策略。体验版只监听 127.0.0.1 上由系统分配的端口，每个 Windows 用户的数据独立保存在 %LOCALAPPDATA%\WorkOrderPlatform\Experience-0.2.8，重新启动或解压保留已有记录。
+- 体验版账号为 demo-admin，公开体验密码为 local-demo，角色仍为 ADMIN。仅用于受控体验，请勿录入真实信息。普通工作区保留原账号和口令策略。体验版只监听 127.0.0.1 上由系统分配的端口，每个 Windows 用户的数据独立保存在 %LOCALAPPDATA%\WorkOrderPlatform\GitHub-0.2.12，重新启动或解压保留已有记录。
 - 初次启动只创建字段定义和体验管理员。打包时按清单加入前端、服务、数据库初始化脚本、空白映射样表、启动器和运行环境。不会打包工作区数据库、导入文件、虚拟工单生成器或本机管理员凭据。
 - 在上述 Node 版本的 Windows x64 开发机上运行 `npm run build`。将与运行环境一致的 Node v24.14.0 LICENSE 保存为 dist/node-v24.14.0-LICENSE.txt，执行 `npm run package:trial`。打包使用系统 .NET Framework 编译器和本机 Chrome 或 Edge。也可在 -- 后顺序指定输出 zip 和许可证路径。分发前请将压缩包解压至另一目录，用全新 Windows 用户数据目录检查快捷方式、预填登录、空库、模板、导入与重启。
 
@@ -152,3 +210,5 @@
 - 本机 node:sqlite 会显示实验性警告。ExcelJS 用于工单与员工映射导入导出和测试，已固定 unzipper 与 uuid 的间接版本。请在调整依赖后重新执行 `npm audit`、`npm run verify`。
 
 本机已开放分类工单文件的预览和确认，公众工单支持按订单号跨文件增量更新。公众、大宗均只记录模拟催办，未启用真实钉钉。
+
+</details>

@@ -21,7 +21,7 @@ sealed class Launcher : Form
     static void Main(string[] args)
     {
         bool first;
-        using (var request = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\WorkOrderPlatformExperience028", out first))
+        using (var request = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\WorkOrderPlatformGitHub0212", out first))
         {
             if (!first) { request.Set(); return; }
             Application.EnableVisualStyles();

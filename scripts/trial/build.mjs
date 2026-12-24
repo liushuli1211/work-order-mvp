@@ -11,7 +11,7 @@ import trial from './experience.json' with {type:'json'}
 
 // Build from an allowlist into a new folder. No profile, uploaded file or existing database is copied.
 if(process.platform!=='win32'||process.arch!=='x64'||process.version!=='v24.14.0')throw Error('Use the project Windows x64 Node v24.14.0 runtime')
-const output=resolve(process.argv[2]||'dist/在途工单平台-体验版-v0.2.12-Windows-x64.zip')
+const output=resolve(process.argv[2]||'dist/WorkOrder-MVP-Windows-x64.zip')
 if(!/\.zip$/i.test(output))throw Error('Expected a .zip output path')
 const nodeLicense=readFileSync(process.argv[3]||'dist/node-v24.14.0-LICENSE.txt')
 const digest=data=>createHash('sha256').update(data).digest('hex')
@@ -79,7 +79,7 @@ execFileSync(join(process.env.SystemRoot,'Microsoft.NET/Framework64/v4.0.30319/c
 // Shell stores the relative target next to the link. Never embed the build machine's home directory.
 const script=[
   "$ErrorActionPreference='Stop'",
-  "$base=Join-Path $env:ProgramFiles 'WorkOrderPlatform\\Experience-0.2.8'",
+  "$base=Join-Path $env:ProgramFiles 'WorkOrderPlatform\\GitHub-0.2.12'",
   "$shell=New-Object -ComObject WScript.Shell",
   "$link=$shell.CreateShortcut($env:TRIAL_SHORTCUT)",
   "$link.TargetPath=Join-Path $base 'app\\WorkOrders.exe'",
