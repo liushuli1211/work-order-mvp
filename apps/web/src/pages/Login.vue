@@ -32,7 +32,10 @@ async function submit(){
 </script>
 <template>
   <main class="login">
-    <header class="signin-head"><Brand/><div class="environment"><i/>{{trial?'本机体验版':'本地环境'}}</div></header>
+    <header class="signin-head">
+      <div class="brand"><Brand/><strong>在途工单</strong></div>
+      <div class="environment"><i/>{{trial?'本机体验版':'本地环境'}}</div>
+    </header>
     <section class="city">
       <div class="hero-title">
         <h1>在途工单全流程跟踪<br>与智能督办平台</h1>
@@ -61,6 +64,6 @@ async function submit(){
         <div class="security"><LockOutlined/>仅限授权管理员访问</div>
       </AForm>
     </section>
-    <footer>中国联通郑州分公司 <b>V0.2.12</b></footer>
+    <footer>版本 V0.2.13</footer>
   </main>
 </template>

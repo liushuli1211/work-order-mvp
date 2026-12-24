@@ -10,7 +10,7 @@ import trial from './experience.json' with {type:'json'}
 async function run(){
   const local=process.env.LOCALAPPDATA
   if(!local||process.platform!=='win32')throw Error('LOCALAPPDATA unavailable')
-  const folder=join(local,'WorkOrderPlatform','GitHub-0.2.12')
+  const folder=join(local,'WorkOrderPlatform','GitHub-0.2.13')
   mkdirSync(folder,{recursive:true})
   const db=openDatabase(join(folder,'orders.sqlite'))
   const app=makeServer(db,{web:true})

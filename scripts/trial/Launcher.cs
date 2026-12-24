@@ -6,7 +6,7 @@ using System.Threading;
 using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("在途工单平台 · 本机体验版")]
-[assembly: System.Reflection.AssemblyVersion("0.2.12.0")]
+[assembly: System.Reflection.AssemblyVersion("0.2.13.0")]
 
 sealed class Launcher : Form
 {
@@ -21,7 +21,7 @@ sealed class Launcher : Form
     static void Main(string[] args)
     {
         bool first;
-        using (var request = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\WorkOrderPlatformGitHub0212", out first))
+        using (var request = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\WorkOrderPlatformGitHub0213", out first))
         {
             if (!first) { request.Set(); return; }
             Application.EnableVisualStyles();

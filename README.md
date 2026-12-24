@@ -2,11 +2,11 @@
 
 把公众和大宗工单导入后，管理员可以用对话筛选工单、核对责任人、合并催办，再跟踪谁已确认、哪些工单有了新进展。
 
-### [⬇ 下载 Windows 64 位体验包（33.9 MiB）](https://github.com/liushuli1211/work-order-mvp/releases/download/v0.2.12/WorkOrder-MVP-Windows-x64.zip)　·　[下载演示表格](https://github.com/liushuli1211/work-order-mvp/releases/download/v0.2.12/WorkOrder-Demo-Excel.zip)
+### [⬇ 下载 Windows 64 位体验包（33.9 MiB）](https://github.com/liushuli1211/work-order-mvp/releases/download/v0.2.13/WorkOrder-MVP-Windows-x64.zip)　·　[下载演示表格](https://github.com/liushuli1211/work-order-mvp/releases/download/v0.2.13/WorkOrder-Demo-Excel.zip)
 
 请分别解压两个文件。打开 **在途工单平台** 文件夹，双击 **启动工单平台**，在打开的浏览器中点击 **登录**。账号和密码已预填。快捷方式不可用时可直接运行 `app/WorkOrders.exe`。体验结束后点击启动窗口里的「关闭服务」。
 
-Windows 10 / 11 x64 · 免装 Node.js · 首次启动为空库 · [发布页和文件校验信息](https://github.com/liushuli1211/work-order-mvp/releases/tag/v0.2.12)
+v0.2.13 · Windows 10 / 11 x64 · 免装 Node.js · 首次启动为空库 · [发布页和文件校验信息](https://github.com/liushuli1211/work-order-mvp/releases/tag/v0.2.13)
 
 > 体验版使用本地分析和模拟催办，无需 API Key，不发送钉钉消息。请仅使用虚拟数据。源码版可单独配置云端分析。GitHub 的 **Code → Download ZIP** 提供开发源码。
 
@@ -157,7 +157,7 @@ npm start
 ## Windows 64 位免安装体验版
 
 - 在 Windows 10 或 11 上完整解压体验包，双击「启动工单平台」，也可运行 app 下的 WorkOrders.exe。启动窗口打开默认浏览器，保持该窗口运行即可。再次双击可重新打开网页，关闭启动窗口会停止对应的本机服务。
-- 体验版账号为 demo-admin，公开体验密码为 local-demo，角色仍为 ADMIN。仅用于受控体验，请勿录入真实信息。普通工作区保留原账号和口令策略。体验版只监听 127.0.0.1 上由系统分配的端口，每个 Windows 用户的数据独立保存在 %LOCALAPPDATA%\WorkOrderPlatform\GitHub-0.2.12，重新启动或解压保留已有记录。
+- 体验版账号为 demo-admin，公开体验密码为 local-demo，角色仍为 ADMIN。仅用于受控体验，请勿录入真实信息。普通工作区保留原账号和口令策略。体验版只监听 127.0.0.1 上由系统分配的端口，每个 Windows 用户的数据独立保存在 %LOCALAPPDATA%\WorkOrderPlatform\GitHub-0.2.13，重新启动或解压保留已有记录。
 - 初次启动只创建字段定义和体验管理员。打包时按清单加入前端、服务、数据库初始化脚本、空白映射样表、启动器和运行环境。不会打包工作区数据库、导入文件、虚拟工单生成器或本机管理员凭据。
 - 在上述 Node 版本的 Windows x64 开发机上运行 `npm run build`。将与运行环境一致的 Node v24.14.0 LICENSE 保存为 dist/node-v24.14.0-LICENSE.txt，执行 `npm run package:trial`。打包使用系统 .NET Framework 编译器和本机 Chrome 或 Edge。也可在 -- 后顺序指定输出 zip 和许可证路径。分发前请将压缩包解压至另一目录，用全新 Windows 用户数据目录检查快捷方式、预填登录、空库、模板、导入与重启。
 

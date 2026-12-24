@@ -46,7 +46,7 @@ for(const entry of readdirSync(webdir,{withFileTypes:true,recursive:true})){
   if(!entry.isFile())continue
   const file=join(entry.parentPath,entry.name)
   const rel=relative(webdir,file).replaceAll('\\','/')
-  if(!/^(index\.html|mark\.svg|assets\/[\w.-]+\.(js|css))$/.test(rel))throw Error('Unexpected web asset '+rel)
+  if(!/^(index\.html|order-mark\.svg|assets\/[\w.-]+\.(js|css))$/.test(rel))throw Error('Unexpected web asset '+rel)
   app.file('apps/web/dist/'+rel,readFileSync(file))
 }
 const notices=[]
@@ -65,7 +65,7 @@ const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||
   (existsSync('C:/Program Files/Google/Chrome/Application/chrome.exe')?'chrome':'msedge')})
 try{
   const page=await browser.newPage({viewport:{width:128,height:128}})
-  await page.setContent('<style>body{margin:0}svg{width:128px;height:128px}</style>'+readFileSync('apps/web/public/mark.svg','utf8'))
+  await page.setContent('<style>body{margin:0}svg{width:128px;height:128px}</style>'+readFileSync(join(webdir,'order-mark.svg'),'utf8'))
   const png=await page.screenshot({omitBackground:true})
   const header=Buffer.from([0,0,1,0,1,0,128,128,0,0,1,0,32,0,0,0,0,0,22,0,0,0])
   header.writeUInt32LE(png.length,14)
@@ -79,7 +79,7 @@ execFileSync(join(process.env.SystemRoot,'Microsoft.NET/Framework64/v4.0.30319/c
 // Shell stores the relative target next to the link. Never embed the build machine's home directory.
 const script=[
   "$ErrorActionPreference='Stop'",
-  "$base=Join-Path $env:ProgramFiles 'WorkOrderPlatform\\GitHub-0.2.12'",
+  "$base=Join-Path $env:ProgramFiles 'WorkOrderPlatform\\GitHub-0.2.13'",
   "$shell=New-Object -ComObject WScript.Shell",
   "$link=$shell.CreateShortcut($env:TRIAL_SHORTCUT)",
   "$link.TargetPath=Join-Path $base 'app\\WorkOrders.exe'",

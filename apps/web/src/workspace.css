@@ -14,13 +14,8 @@
   height:var(--header);padding:0 calc(36 * var(--u)) 0 0;border-bottom:1px solid #e2ebf3;
   background:linear-gradient(105deg,#fff 0%,#f3f8fc 34%,#f6f9fc);
 }
-.brand-box{width:calc(211 * var(--u));display:flex;justify-content:center;align-items:center;position:relative}
-.brand-box:after{content:"";position:absolute;right:0;height:calc(var(--u)*28);border-right:2px solid #d3dfe9}
-.brand-box .brand{gap:calc(6 * var(--u));color:#0e1115}
-.brand-box .brand img{width:calc(50 * var(--u));height:auto}
-.brand-box .brand strong{font-size:calc(20 * var(--u));letter-spacing:.03em;font-weight:900;line-height:1.07}
-.brand-box .brand small{font-size:calc(12.8 * var(--u));margin-top:1px}
-.product{font-weight:800;letter-spacing:.023em;font-size:calc(24.5 * var(--u));margin-left:calc(32 * var(--u));color:#062342}
+.mast .platform-mark{width:calc(40 * var(--u));margin-inline:calc(26 * var(--u)) calc(14 * var(--u))}
+.product{font-size:calc(24.5 * var(--u));white-space:nowrap}
 .mast-actions{display:flex;align-items:center;margin-left:auto;gap:calc(25 * var(--u))}
 .mast-actions .ant-btn{display:inline-flex;justify-content:center;align-items:center;color:var(--ink);height:calc(40 * var(--u));line-height:1;box-shadow:none}
 .mast-actions .import-action.ant-btn{
@@ -240,9 +235,10 @@
 }
 @media(max-width:1040px){
   .console.ant-layout,.console.ant-layout.compact{--rail:0px;--header:58px;--v:.79px}
-  .platform .sidebar,.brand-box,.desktop-only,.ant-dropdown .ant-dropdown-menu-item.desktop-only{display:none}
+  .platform .sidebar,.desktop-only,.ant-dropdown .ant-dropdown-menu-item.desktop-only{display:none}
   .mast .mobile-menu.ant-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:36px;font-size:19px}
-  .mast .product{font-size:17px;margin-left:7px}
+  .mast .platform-mark{width:30px;margin-inline:6px 10px}
+  .mast .product{font-size:17px}
   .console .mast{padding-inline:12px 18px}
   .mast-actions{gap:12px}
   .profile-menu{font-size:14px}
@@ -280,7 +276,8 @@
 @media(max-width:700px){
   .console.ant-layout{--gap:10px}
   .mast .product,.profile.ant-btn>span:not(.anticon){display:none}
-  .mast .short-product{display:block;font-size:16px;font-weight:700}
+  .mast .platform-mark{width:26px;margin-inline:2px 7px}
+  .mast .short-product{display:block;font-size:16px;font-weight:700;white-space:nowrap}
   .mast .profile .anticon:last-child{margin-left:4px}
   .console .mast{padding-inline:5px 12px}
   .mast-actions{gap:8px}
@@ -334,6 +331,8 @@
   .tablewrap .ant-table-row td:last-child{grid-row:1;grid-column:2;justify-self:end}
 }
 @media(max-width:375px){
+  .mast .short-product{font-size:14px}
+  .mast .mast-actions{gap:3px}
   .overview{padding-inline:9px}
   .metric-art{width:31px;height:31px}
   .metric-art .anticon{font-size:18px}

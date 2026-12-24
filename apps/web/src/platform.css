@@ -21,7 +21,7 @@ body{background:#f4f8fb;text-rendering:optimizeLegibility}
 .mast .profile.ant-btn{color:#243e57;font-weight:550}
 .mast .notify .anticon,.mast .profile .anticon{stroke-width:18}
 .mast .profile .anticon:first-child{color:#007c8a}
-.mast .divider,.mast .brand-box:after{background:#dce7ef}
+.mast .divider{background:#dce7ef}
 .mast .mast-actions .assistant-entry.ant-btn{
   color:#076b83;border-color:transparent;
   background:linear-gradient(108deg,#edfcf9,#f3f7ff) padding-box,linear-gradient(108deg,#9fdeda,#afc9f0) border-box

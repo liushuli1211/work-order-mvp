@@ -70,8 +70,8 @@ function showField(name?:string){
 <template>
   <ALayout class="console" :class="{compact}" @keydown.esc="collapsePopups">
     <ALayoutHeader class="mast">
-      <div class="brand-box"><Brand/></div>
       <AButton class="mobile-menu" type="text" aria-label="打开工作区" @click="drawer=true"><MenuOutlined/></AButton>
+      <Brand/>
       <div class="product">在途工单全流程跟踪与智能督办平台</div>
       <div class="short-product">在途工单督办平台</div>
       <div class="mast-actions">
