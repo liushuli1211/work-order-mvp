@@ -1,0 +1,7 @@
+{
+  "name": "@orders/contracts",
+  "type": "module",
+  "private": true,
+  "version": "0.2.12",
+  "types": "./schema.d.ts"
+}

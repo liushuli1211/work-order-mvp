@@ -1,0 +1,23 @@
+.remind-title,.mock-notice,.to-label,.remind-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.remind-title{font-size:18px;padding-bottom:7px}
+.mock-notice{color:#24647b;background:#eff8fb;padding:11px 14px;border-radius:9px;margin:5px 0 16px;flex-wrap:nowrap}
+.mock-notice .spark{font-size:20px;flex-shrink:0}
+.mock-notice b{color:#066b76;font-weight:600}
+.to-label{color:#647b91;font-size:13px;margin:16px 0 10px}.to-label strong{font-size:15px;color:#123250}
+.order-range :deep(.ant-radio-button-wrapper){font-size:13px;padding-inline:11px}
+.order-range :deep(.ant-radio-group){display:flex;flex-wrap:wrap}
+.to-orders{max-height:29vh;overflow:auto;border:1px solid #e3ecf3;border-radius:10px}
+.to-row{display:grid;grid-template-columns:minmax(128px,1fr) 2.5fr auto;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid #edf1f5;font-size:14px;overflow-wrap:anywhere}
+.to-row small{display:block;margin-top:4px;font-size:12px;color:#54708a}
+.recipient-orders{display:flex;flex-wrap:wrap;gap:5px}
+.recipient-orders span{background:#f1f6fa;color:#254862;border-radius:4px;padding:2px 6px;font-size:13px}
+.to-row:last-child{border:0}.to-row span{color:#58728a}.to-row .ant-tag{justify-self:start;margin:0;font-size:11px}
+.to-row b{margin-right:5px}
+.card-options{display:grid;justify-items:end;gap:4px}
+.card-options button{background:transparent;color:#007884;font-size:13px;border:0;cursor:pointer;padding:3px 0;white-space:nowrap}
+.card-options button:disabled{color:#98a9b7;cursor:default}
+.remind-message{background:#f6f9fc;border-radius:8px;padding:15px;line-height:1.75;overflow-wrap:anywhere;white-space:pre-wrap;max-height:22vh;overflow:auto}
+.warn-repeat{margin:12px 0;color:#9e5500}.remind-actions{justify-content:flex-end;margin-top:20px}
+@media(max-width:660px){.to-row{grid-template-columns:1fr auto;font-size:13px;padding:10px}.recipient-orders{grid-row:2;grid-column:1/-1}.remind-actions{gap:6px}.remind-actions .ant-btn{padding:0 9px}.mock-notice{font-size:13px}}
+.restriction{color:#4b6479;font-size:13px;margin:0 0 12px;overflow-wrap:anywhere}
+.restriction strong{color:#0b6677}

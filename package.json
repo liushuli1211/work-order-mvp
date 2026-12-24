@@ -1,0 +1,50 @@
+{
+  "name": "work-order-mvp",
+  "version": "0.2.12",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.14.x",
+    "npm": "11.x"
+  },
+  "packageManager": "npm@11.9.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "contracts": "node scripts/contracts.mjs",
+    "contracts:check": "node scripts/contracts.mjs --check",
+    "typecheck": "npm run contracts:check && tsc --noEmit && vue-tsc --noEmit -p apps/web/tsconfig.json",
+    "build": "npm run typecheck && tsc -p apps/api/tsconfig.json && vite build apps/web",
+    "db:migrate": "tsx apps/api/src/cli.ts migrate",
+    "admin:init": "tsx apps/api/src/cli.ts init",
+    "admin:reset": "tsx apps/api/src/cli.ts reset",
+    "start": "node apps/api/dist/main.js",
+    "dev": "node scripts/dev.mjs",
+    "test": "vitest run tests/integration",
+    "test:e2e": "playwright test",
+    "verify": "npm run build && npm test && npm run test:e2e",
+    "package:trial": "node scripts/trial/build.mjs",
+    "demo:orders": "tsx scripts/seed-demo.ts",
+    "demo:bulk": "tsx scripts/seed-bulk.ts",
+    "demo:init": "tsx apps/api/src/cli.ts demo-init",
+    "admin:show": "tsx apps/api/src/cli.ts show"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "esbuild": "0.28.2",
+    "openapi-typescript": "7.13.0",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vite": "8.4.5",
+    "vitest": "5.1.2",
+    "vue-tsc": "3.4.4",
+    "yaml": "2.9.1"
+  },
+  "overrides": {
+    "uuid": "11.1.1",
+    "unzipper": "0.12.5"
+  }
+}

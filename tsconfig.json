@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "apps/api/src/**/*.ts",
+    "scripts/trial/server.ts",
+    "scripts/seed-bulk.ts",
+    "tests/**/*.ts",
+    "playwright.config.ts",
+    "apps/web/vite.config.ts"
+  ]
+}
